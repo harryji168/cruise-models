@@ -109,6 +109,35 @@ svg#leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .modal .thumbs i.on{opacity:1;border-color:var(--orange)}
 .modal .mcap .cr{font-size:11px;color:#7fa4a8}
 .modal .hint360{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#000a;color:#fff;font-size:11px;border-radius:99px;padding:4px 12px;pointer-events:none;white-space:nowrap}
+.bottom .tb{width:auto;height:30px;padding:0 13px;background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.bottom .tb.alt{background:var(--orange);border-color:var(--orange)}
+.bottom .tb em{font-style:normal}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;background:var(--teal);box-shadow:0 1px 4px #0005;pointer-events:auto;cursor:pointer;padding:0;transition:transform .15s}
+.pin:hover,.pin.on{transform:scale(1.35);background:var(--orange)}
+.pin span{position:absolute;left:24px;top:-1px;white-space:nowrap;font-size:11px;background:#fffe;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink);display:none}
+.pin:hover span{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fff;z-index:15;pointer-events:auto;box-shadow:-8px 0 30px #0002;transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:18px 18px 30px;font-size:12.5px;line-height:1.55}
+.drawer.open{transform:none}
+.drawer .dclose{position:sticky;top:0;float:right;font:inherit;border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;cursor:pointer}
+.drawer h2{font-size:18px;margin-bottom:2px}
+.drawer h3{font-size:12px;letter-spacing:.05em;color:var(--teal);margin:16px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.drawer .hint{color:var(--muted);font-size:11px}
+.drawer .ven{display:block;width:100%;text-align:left;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;color:var(--ink)}
+.drawer .ven:hover{border-color:var(--teal);background:var(--teal-soft)}
+.drawer .ven b{font-size:13px}
+.drawer .ven .d{display:block;color:var(--muted);font-size:11.5px}
+.badge{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.badge.inc,.badge.free{background:#dff3e6;color:#1d7a43}.badge.extra{background:#fde7dc;color:#b4501f}.badge.mixed{background:#fff3cf;color:#8a6a00}
+.drawer table{width:100%;border-collapse:collapse}
+.drawer td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.drawer td.pr{text-align:right;font-weight:700;white-space:nowrap;font-size:14px}
+.drawer ul{margin:0 0 0 16px}
+.drawer .cabin{background:var(--teal-soft);border-radius:10px;padding:10px 12px}
+.drawer .cabin b{font-size:14px}
+.drawer .cta2{display:inline-block;margin-top:14px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:7px 16px}
+.drawer .src{margin-top:14px;font-size:10.5px;color:#9db5b8}
+.photo .vhead{padding:10px 10px 0;font-size:10px;color:var(--teal);font-weight:700;letter-spacing:.04em}
 @media (max-height:820px){.deckcard{display:none}.cards{top:19%}}
 @media (max-width:760px){
   .sections,.callout,#leader,.note,.cards .card:not(.cta){display:none}
@@ -121,6 +150,7 @@ svg#leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .brand{display:none}
   .langs{right:auto;left:50%;transform:translateX(-50%)}
   .bottom{left:16px;right:16px}.status{min-width:0}
+  .bottom .tb em{display:none}.track,.tc{display:none}
 }
 </style>
 </head>
@@ -148,10 +178,14 @@ svg#leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   <svg id="leader"><line id="ld" stroke="#6b8588" stroke-width="1"/><circle id="ldot" r="3.5" fill="#EF7B45"/></svg>
   <div class="callout" id="callout"></div>
   <div class="modal" id="modal"><button class="close" id="mclose"></button><div class="tabs" id="mtabs"></div><div class="view" id="mview"><button class="nav prev" id="mprev" aria-label="previous">‹</button><button class="nav next" id="mnext" aria-label="next">›</button><div class="hint360" id="mhint"></div></div><div class="thumbs" id="mthumbs"></div><div class="mcap" id="mcap"></div></div>
+  <div id="pins"></div>
+  <div class="drawer" id="drawer"><button class="dclose" id="dclose"></button><div id="dbody"></div></div>
   <div id="cursor"><div class="ring"></div><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6.5 16z" fill="#042A2B" stroke="#fff" stroke-width="1.2"/></svg></div>
   <div class="note" id="note"></div>
   <div class="bottom">
     <button id="play" aria-label="pause">❚❚</button>
+    <button class="tb" id="bExplore"><span>🧭</span><em></em></button>
+    <button class="tb alt" id="bCabins"><span>🛏</span><em></em></button>
     <div class="status" id="status"></div>
     <div class="track" id="track"><div><i id="prog"></i></div></div>
     <div class="tc" id="tc">00:00.0</div>
@@ -195,6 +229,21 @@ const UI={
  needPhoto:{t:'照片待補',s:'照片待补',e:'photo needed'},
  needPhoto2:{t:'請放入郵輪公司授權照片',s:'请放入邮轮公司授权照片',e:'Add a licensed photo from the cruise line'},
  kn:{t:'節',s:'节',e:'kn'},
+ explore:{t:'船上設施',s:'船上设施',e:'Explore the ship'},
+ cabinsPrices:{t:'艙房與價格',s:'舱房与价格',e:'Cabins & prices'},
+ exploreHint:{t:'點選設施，船會打開到那一層',s:'点选设施，船会打开到那一层',e:'Pick a place and the ship opens to that deck'},
+ venueSrc:{t:'設施資訊依郵輪公司公開資料整理；模型上的位置為示意。',s:'设施资讯依邮轮公司公开资料整理；模型上的位置为示意。',e:'Venue details are from the cruise line’s published information; positions on the model are approximate.'},
+ cost:{inc:{t:'已含',s:'已含',e:'Included'},free:{t:'免費',s:'免费',e:'Free'},extra:{t:'另付費',s:'另付费',e:'Extra charge'},mixed:{t:'部分付費',s:'部分付费',e:'Some extra'}},
+ cats:[['deck',{t:'甲板與泳池',s:'甲板与泳池',e:'Decks & pools'}],['dine',{t:'餐飲',s:'餐饮',e:'Dining'}],['fun',{t:'娛樂與休閒',s:'娱乐与休闲',e:'Entertainment'}],['bar',{t:'酒吧',s:'酒吧',e:'Bars'}],['spa',{t:'水療健身',s:'水疗健身',e:'Spa & wellness'}],['kids',{t:'親子',s:'亲子',e:'Kids & family'}]],
+ deckN:{t:n=>`第 ${n} 層`,s:n=>`第 ${n} 层`,e:n=>`Deck ${n}`},
+ hCabin:{t:'本團艙房',s:'本团舱房',e:'Your cabin on this tour'},
+ hTypes:{t:'全船艙房類型',s:'全船舱房类型',e:'Cabin types on board'},
+ hPrices:{t:'團費（美元）',s:'团费（美元）',e:'Tour prices (USD)'},
+ hInc:{t:'團費包括',s:'团费包括',e:'Included'},
+ hExc:{t:'團費不含',s:'团费不含',e:'Not included'},
+ hHotel:{t:'陸上酒店',s:'陆上酒店',e:'Hotels on land'},
+ hNotes:{t:'注意事項',s:'注意事项',e:'Good to know'},
+ priceSrc:{t:'價格與內容取自新聯華假期行程頁，以報名時為準。',s:'价格与内容取自新联华假期行程页，以报名时为准。',e:'Prices and inclusions are from the XO Tours tour page; the price at booking applies.'},
  photos:{t:n=>`${n} 張照片`,s:n=>`${n} 张照片`,e:n=>`${n} photos`},
 };
 const ROOM_NAME={
@@ -271,6 +320,35 @@ const SHIPS={
     {src:'photos/msc-world-europa-galleria.jpg',title:{t:'World Galleria 室內步行街',s:'World Galleria 室内步行街',e:'World Galleria indoor promenade'},text:{t:'餐廳、酒吧與商店林立 · 姊妹船 World Europa 實拍',s:'餐厅、酒吧与商店林立 · 姊妹船 World Europa 实拍',e:'Restaurants, bars and shops · real photo from twin ship World Europa'},credit:CR('Alberto-g-rovi',BY4,'File:Cubierta_Principal-2026_06.jpg')},
    ],
   },
+  shipName:'MSC WORLD ASIA',
+  venues:[
+   {id:'galleria',cat:'fun',layer:'dining',u:.45,zf:0,cost:'free',photos:'dining',name:{t:'World Galleria 室內步行街',s:'World Galleria 室内步行街',e:'World Galleria'},desc:{t:'LED 天幕下的室內大道，林立餐廳、酒吧與商店',s:'LED 天幕下的室内大道，林立餐厅、酒吧与商店',e:'Indoor promenade under an LED sky, lined with restaurants, bars and shops'}},
+   {id:'main',cat:'dine',layer:'dining',u:.15,zf:0,cost:'inc',name:{t:'Bubbles 等主餐廳',s:'Bubbles 等主餐厅',e:'Bubbles & main restaurants'},desc:{t:'5 間主餐廳之一，菜單每日更換；主餐廳與自助餐已包含',s:'5 间主餐厅之一，菜单每日更换；主餐厅与自助餐已包含',e:'One of 5 main restaurants, menu changes daily; main dining and buffet are included'}},
+   {id:'butcher',cat:'dine',layer:'dining',u:.72,zf:.55,cost:'extra',name:{t:"Butcher's Cut 牛排館",s:"Butcher's Cut 牛排馆",e:"Butcher's Cut steakhouse"},desc:{t:'美式牛排館',s:'美式牛排馆',e:'American-style steakhouse'}},
+   {id:'kaito',cat:'dine',layer:'dining',u:.72,zf:-.55,cost:'extra',name:{t:'Kaito 壽司與鐵板燒',s:'Kaito 寿司与铁板烧',e:'Kaito sushi & teppanyaki'},desc:{t:'日式壽司吧與鐵板燒',s:'日式寿司吧与铁板烧',e:'Japanese sushi bar and teppanyaki grill'}},
+   {id:'hola',cat:'dine',layer:'dining',u:.92,zf:.45,cost:'extra',name:{t:'Hola! Tacos & Cantina',s:'Hola! Tacos & Cantina',e:'Hola! Tacos & Cantina'},desc:{t:'墨西哥塔可餅與酒吧',s:'墨西哥塔可饼与酒吧',e:'Mexican tacos and cantina bar'}},
+   {id:'eataly',cat:'dine',layer:'dining',u:.92,zf:-.45,cost:'extra',name:{t:'Eataly 義式餐廳',s:'Eataly 意式餐厅',e:'Eataly'},desc:{t:'義大利美食品牌 Eataly 的海上餐廳',s:'意大利美食品牌 Eataly 的海上餐厅',e:'Italian dining from Eataly'}},
+   {id:'theatre',cat:'fun',layer:'theater',pos:'theater',cost:'inc',name:{t:'World Theatre 世界劇院',s:'World Theatre 世界剧院',e:'World Theatre'},desc:{t:'每晚製作秀與表演',s:'每晚制作秀与表演',e:'Production shows every night'}},
+   {id:'casino',cat:'fun',layer:'theater',pos:'casino',cost:'extra',name:{t:'MSC Signature 賭場',s:'MSC Signature 赌场',e:'MSC Signature Casino'},desc:{t:'桌上遊戲與老虎機（成人）',s:'桌上游戏与老虎机（成人）',e:'Table games and slot machines (adults)'}},
+   {id:'pub',cat:'bar',layer:'theater',pos:'bar',cost:'extra',name:{t:'英式酒吧與精釀啤酒坊',s:'英式酒吧与精酿啤酒坊',e:'British pub & micro-brewery'},desc:{t:'船上自釀 MSC Signature 啤酒；飲品另付費',s:'船上自酿 MSC Signature 啤酒；饮品另付费',e:'MSC Signature beers brewed on board; drinks cost extra'}},
+   {id:'spa',cat:'spa',layer:'top',pos:'spa',cost:'extra',name:{t:'Aurea Spa 水療中心',s:'Aurea Spa 水疗中心',e:'Aurea Spa'},desc:{t:'水療、按摩與熱能區（熱能區限 18 歲以上）；另有海景健身房',s:'水疗、按摩与热能区（热能区限 18 岁以上）；另有海景健身房',e:'Treatments and a thermal area (18+), plus a sea-view gym'}},
+   {id:'pool',cat:'deck',layer:'top',pos:'pool',cost:'free',photos:'pool',name:{t:'泳池甲板',s:'泳池甲板',e:'Pool deck'},desc:{t:'約 7 座泳池、13 個按摩池，含伸縮屋頂泳池',s:'约 7 座泳池、13 个按摩池，含伸缩屋顶泳池',e:'About 7 pools and 13 whirlpools, including a pool under a retractable roof'}},
+   {id:'aqua',cat:'kids',layer:'top',pos:'slide',photos:'pool:3',name:{t:'水上樂園與螺旋滑道',s:'水上乐园与螺旋滑道',e:'Aqua park & The Spiral slide'},desc:{t:'兒童水上樂園，以及 Tree of Life @ The Spiral 螺旋乾式滑道',s:'儿童水上乐园，以及 Tree of Life @ The Spiral 螺旋干式滑道',e:'Kids’ water park and the Tree of Life @ The Spiral dry slide'}},
+   {id:'doremi',cat:'kids',layer:'top',pos:'kids',cost:'free',name:{t:'Doremi 兒童俱樂部',s:'Doremi 儿童俱乐部',e:'Doremi Kids Club'},desc:{t:'從嬰幼兒到青少年的分齡空間與活動',s:'从婴幼儿到青少年的分龄空间与活动',e:'Age-grouped spaces and activities from babies to teens'}},
+   {id:'teen',cat:'kids',layer:'top',pos:'kids2',cost:'mixed',name:{t:'青少年遊樂區',s:'青少年游乐区',e:'Teen zone'},desc:{t:'碰碰車、籃球、溜冰（部分活動另付費）',s:'碰碰车、篮球、溜冰（部分活动另付费）',e:'Bumper cars, basketball and roller skating (some activities cost extra)'}},
+   {id:'promenade',cat:'deck',layer:'cabins',pos:'aft',cost:'free',name:{t:'World Promenade 戶外步道',s:'World Promenade 户外步道',e:'World Promenade'},desc:{t:'船尾階梯式露台，酒吧與海景',s:'船尾阶梯式露台，酒吧与海景',e:'Stepped terraces at the stern with bars and sea views'}},
+   {id:'yacht',cat:'spa',layer:'top',pos:'yacht',cost:'extra',name:{t:'MSC Yacht Club 遊艇俱樂部',s:'MSC Yacht Club 游艇俱乐部',e:'MSC Yacht Club'},desc:{t:'船中之船頂級套房區，專屬 Top Sail Lounge 與日光甲板酒吧',s:'船中之船顶级套房区，专属 Top Sail Lounge 与日光甲板酒吧',e:'Ship-within-a-ship suites with a private Top Sail Lounge and sundeck bar'}},
+  ],
+  book:{
+   cabin:{name:{t:'陽台艙 BALCONY BELLA（BB）',s:'阳台舱 BALCONY BELLA（BB）',e:'Balcony cabin, Bella experience (BB)'},
+    lines:{t:['私人海景陽台','兩張單人床可合併為一張大床','獨立衛浴（淋浴）、電視、迷你吧、保險箱、空調','Bella 為 MSC 基本艙等體驗'],s:['私人海景阳台','两张单人床可合并为一张大床','独立卫浴（淋浴）、电视、迷你吧、保险箱、空调','Bella 为 MSC 基本舱等体验'],e:['Private sea-view balcony','Two single beds that convert to a queen','Private bathroom with shower, TV, minibar, safe, air conditioning','Bella is MSC’s standard experience level']}},
+   types:{t:['內艙、海景艙、陽台艙，分 Bella / Fantastica / Aurea 三種體驗','Fantastica、Aurea：更多彈性與禮遇（Aurea 含水療相關禮遇）','MSC Yacht Club：船中之船頂級套房','全船 2,600+ 間客艙'],s:['内舱、海景舱、阳台舱，分 Bella / Fantastica / Aurea 三种体验','Fantastica、Aurea：更多弹性与礼遇（Aurea 含水疗相关礼遇）','MSC Yacht Club：船中之船顶级套房','全船 2,600+ 间客舱'],e:['Interior, ocean-view and balcony cabins, each in Bella / Fantastica / Aurea experiences','Fantastica and Aurea add flexibility and perks (Aurea includes spa perks)','MSC Yacht Club: ship-within-a-ship suites','2,600+ cabins on board']},
+   prices:[[{t:'雙人房（每位，陽台艙 BB）',s:'双人房（每位，阳台舱 BB）',e:'Sharing a cabin (per person, balcony BB)'},'US$1,999'],[{t:'單人房補差價',s:'单人房补差价',e:'Single-occupancy supplement'},'US$1,999'],[{t:'郵輪岸上行程（選購，每位）\n5 天靠岸觀光，含景點門票',s:'邮轮岸上行程（选购，每位）\n5 天靠岸观光，含景点门票',e:'Shore excursions (optional, per person)\n5 port days, entrance fees included'},'US$1,299']],
+   inc:{t:['MSC 地中海亞細亞號船票及稅金（陽台艙 BB）','郵輪船上餐食','羅馬四星級酒店 2 晚，含早餐、2 次午餐、2 次晚餐','機場—碼頭接機送機'],s:['MSC 地中海亚细亚号船票及税金（阳台舱 BB）','邮轮船上餐食','罗马四星级酒店 2 晚，含早餐、2 次午餐、2 次晚餐','机场—码头接机送机'],e:['MSC World Asia cruise fare and taxes (balcony BB)','Meals on board','2 nights at a 4-star hotel in Rome, with breakfasts, 2 lunches and 2 dinners','Airport and port transfers']},
+   exc:{t:['往返機票（可代訂）','郵輪小費','陸地小費 4 天：EUR 16 × 4 = EUR 64','選購岸上行程另加司機、導遊小費：EUR 16 × 4.5 = EUR 72'],s:['往返机票（可代订）','邮轮小费','陆地小费 4 天：EUR 16 × 4 = EUR 64','选购岸上行程另加司机、导游小费：EUR 16 × 4.5 = EUR 72'],e:['Return flights (we can book them)','Cruise gratuities','Land tips, 4 days: EUR 16 × 4 = EUR 64','With shore excursions, driver and guide tips: EUR 16 × 4.5 = EUR 72']},
+   hotels:{t:['羅馬（登船前）：IH Z3 Roma Hotel 或同級','羅馬（下船後）：Best Western Triangolo 或同級'],s:['罗马（登船前）：IH Z3 Roma Hotel 或同级','罗马（下船后）：Best Western Triangolo 或同级'],e:['Rome (before the cruise): IH Z3 Roma Hotel or similar','Rome (after the cruise): Best Western Triangolo or similar']},
+   notes:{t:['船艙價格隨時變動，請以定團日為準','訂金為團費 5%'],s:['船舱价格随时变动，请以定团日为准','订金为团费 5%'],e:['Cabin prices can change; the price on your booking date applies','Deposit: 5% of the tour price']},
+  },
   maxKn:22.7,
   ports:[ // day, name, lat, lng, kind (1 at sea, 2 return, 3 waypoint), label side
    [3,{t:'羅馬港',s:'罗马港',e:'Rome'},42.09,11.80,0,'r'],[4,{t:'西西里',s:'西西里',e:'Sicily'},38.19,15.55,0,'l'],[5,{t:'馬爾他',s:'马耳他',e:'Malta'},35.90,14.51,0,'l'],
@@ -332,6 +410,33 @@ const SHIPS={
     {src:'photos/princess-theater-regal-princess.jpg',title:{t:'公主劇院 Princess Theater',s:'公主剧院 Princess Theater',e:'Princess Theater'},text:SIS('Regal Princess'),credit:CR('Kevin Verbeem',BYSA2,'File:Regal_Princess_Theater_2018.jpg')},
    ],
    dining:{src:'https://videos.xotours.ca/aiscene/7622/_img/lobster.jpg',title:{t:'船上晚宴 Dining',s:'船上晚宴 Dining',e:'Dinner on board'},text:{t:'船上餐食已包含',s:'船上餐食已包含',e:'Meals on board included'}},
+  },
+  shipName:'MAJESTIC PRINCESS',
+  venues:[
+   {id:'piazza',cat:'fun',layer:'dining',pos:'atrium',deck:5,cost:'free',name:{t:'The Piazza 中庭',s:'The Piazza 中庭',e:'The Piazza atrium'},desc:{t:'歐式廣場中庭，街頭表演與咖啡',s:'欧式广场中庭，街头表演与咖啡',e:'European-style atrium with street performers and a café'}},
+   {id:'main',cat:'dine',layer:'dining',u:.2,zf:0,cost:'inc',photos:'dining',name:{t:'Allegro · Concerto · Symphony 主餐廳',s:'Allegro · Concerto · Symphony 主餐厅',e:'Allegro · Concerto · Symphony'},desc:{t:'3 間主餐廳，船上餐食已包含',s:'3 间主餐厅，船上餐食已包含',e:'3 main dining rooms; meals on board are included'}},
+   {id:'harmony',cat:'dine',layer:'dining',u:.55,zf:.6,deck:5,cost:'extra',name:{t:'Harmony 中餐廳',s:'Harmony 中餐厅',e:'Harmony Chinese restaurant'},desc:{t:'中式特色餐廳',s:'中式特色餐厅',e:'Chinese specialty restaurant'}},
+   {id:'lamer',cat:'dine',layer:'dining',u:.6,zf:-.6,cost:'extra',name:{t:'La Mer 法式小館',s:'La Mer 法式小馆',e:'La Mer French bistro'},desc:{t:'米其林星級主廚 Emmanuel Renaut 設計菜單',s:'米其林星级主厨 Emmanuel Renaut 设计菜单',e:'Menu by Michelin-starred chef Emmanuel Renaut'}},
+   {id:'spa',cat:'spa',layer:'dining',u:.03,zf:.3,deck:5,cost:'extra',name:{t:'Lotus Spa 水療中心',s:'Lotus Spa 水疗中心',e:'Lotus Spa'},desc:{t:'水療、美容與 The Enclave 熱能套房',s:'水疗、美容与 The Enclave 热能套房',e:'Spa, salon and The Enclave thermal suite'}},
+   {id:'crown',cat:'dine',layer:'theater',pos:'casino2',deck:7,cost:'extra',name:{t:'Crown Grill 牛排館',s:'Crown Grill 牛排馆',e:'Crown Grill'},desc:{t:'牛排與海鮮特色餐廳',s:'牛排与海鲜特色餐厅',e:'Steak and seafood house'}},
+   {id:'theater',cat:'fun',layer:'theater',pos:'theater',cost:'inc',photos:'theater',name:{t:'Princess Theater 公主劇院',s:'Princess Theater 公主剧院',e:'Princess Theater'},desc:{t:'每晚百老匯式製作秀',s:'每晚百老汇式制作秀',e:'Broadway-style shows every night'}},
+   {id:'casino',cat:'fun',layer:'theater',pos:'casino',cost:'extra',name:{t:'賭場 Casino',s:'赌场 Casino',e:'Casino'},desc:{t:'桌上遊戲與老虎機（成人）',s:'桌上游戏与老虎机（成人）',e:'Table games and slot machines (adults)'}},
+   {id:'bars',cat:'bar',layer:'theater',pos:'bar',cost:'extra',name:{t:"Bellini's 等酒吧",s:"Bellini's 等酒吧",e:"Bellini's and more"},desc:{t:"Bellini's 雞尾酒吧、Vines 葡萄酒吧、Good Spirits at Sea；飲品另付費",s:"Bellini's 鸡尾酒吧、Vines 葡萄酒吧、Good Spirits at Sea；饮品另付费",e:"Bellini's cocktail bar, Vines wine bar and Good Spirits at Sea; drinks cost extra"}},
+   {id:'pool',cat:'deck',layer:'top',pos:'pool',cost:'free',photos:'pool',name:{t:'泳池甲板',s:'泳池甲板',e:'Pool deck'},desc:{t:'3 座泳池、4 個按摩池',s:'3 座泳池、4 个按摩池',e:'3 pools and 4 whirlpools'}},
+   {id:'seawalk',cat:'deck',layer:'top',pos:'seawalk',cost:'free',name:{t:'SeaWalk 玻璃步道',s:'SeaWalk 玻璃步道',e:'The SeaWalk'},desc:{t:'懸空伸出船外的玻璃走道，腳下就是大海',s:'悬空伸出船外的玻璃走道，脚下就是大海',e:'Glass walkway out over the sea'}},
+   {id:'movies',cat:'fun',layer:'top',pos:'screen',cost:'free',photos:'pool:1',name:{t:'Movies Under the Stars 露天電影',s:'Movies Under the Stars 露天电影',e:'Movies Under the Stars'},desc:{t:'泳池畔巨型螢幕，晚間播映電影',s:'泳池畔巨型屏幕，晚间播映电影',e:'Giant poolside screen with films at night'}},
+   {id:'buffet',cat:'dine',layer:'top',u:.72,zf:.35,cost:'inc',name:{t:'World Fresh Marketplace 自助餐',s:'World Fresh Marketplace 自助餐',e:'World Fresh Marketplace'},desc:{t:'自助餐廳，已包含',s:'自助餐厅，已包含',e:'Buffet restaurant, included'}},
+   {id:'camp',cat:'kids',layer:'top',pos:'kids',cost:'free',name:{t:'Camp Discovery 兒童與青少年俱樂部',s:'Camp Discovery 儿童与青少年俱乐部',e:'Camp Discovery'},desc:{t:'分齡的兒童與青少年活動空間',s:'分龄的儿童与青少年活动空间',e:'Age-grouped clubs for kids and teens'}},
+  ],
+  book:{
+   cabin:{name:{t:'陽台艙 BW（可升等 BE 無遮擋）',s:'阳台舱 BW（可升等 BE 无遮挡）',e:'Balcony BW (upgrade to unobstructed BE)'},
+    lines:{t:['BW：陽台視野部分遮擋（Obstructed view）','可加價升等 BE 無遮擋陽台艙（第 9/10 層）','公主郵輪陽台艙約 222 平方呎（約 20.6 m²），含約 41 平方呎陽台','兩張單人床可合併為大床、獨立衛浴、電視、冰箱、保險箱'],s:['BW：阳台视野部分遮挡（Obstructed view）','可加价升等 BE 无遮挡阳台舱（第 9/10 层）','公主邮轮阳台舱约 222 平方英尺（约 20.6 m²），含约 41 平方英尺阳台','两张单人床可合并为大床、独立卫浴、电视、冰箱、保险箱'],e:['BW: partly obstructed balcony view','Upgrade to an unobstructed BE balcony (decks 9/10)','Princess balcony cabins are about 222 sq ft (20.6 m²), including a 41 sq ft balcony','Twin beds that convert to a queen, private bathroom, TV, fridge, safe']}},
+   types:{t:['陽台艙 715 間 · 豪華陽台艙 313 間','迷你套房 374 間（約 323 平方呎，含陽台）','套房 36 間','全船 1,780 間客艙'],s:['阳台舱 715 间 · 豪华阳台舱 313 间','迷你套房 374 间（约 323 平方英尺，含阳台）','套房 36 间','全船 1,780 间客舱'],e:['715 balcony · 313 deluxe balcony','374 mini-suites (about 323 sq ft with balcony)','36 suites','1,780 staterooms in all']},
+   prices:[[{t:'陽台艙 BW（每位）',s:'阳台舱 BW（每位）',e:'Balcony BW (per person)'},'US$4,099'],[{t:'無遮擋陽台艙 BE（每位）',s:'无遮挡阳台舱 BE（每位）',e:'Unobstructed balcony BE (per person)'},'US$4,299']],
+   inc:{t:['洛杉磯往返機票','機票稅金','船票及稅金','陽台艙海景艙房','船上餐食','倫敦四星級酒店 2 晚','機場—碼頭接送'],s:['洛杉矶往返机票','机票税金','船票及税金','阳台舱海景舱房','船上餐食','伦敦四星级酒店 2 晚','机场—码头接送'],e:['Round-trip flights from Los Angeles','Air taxes','Cruise fare and taxes','Balcony cabin','Meals on board','2 nights at a 4-star hotel in London','Airport and port transfers']},
+   exc:{t:['其他未列費用（如郵輪小費、岸上行程）請洽新聯華假期'],s:['其他未列费用（如邮轮小费、岸上行程）请洽新联华假期'],e:['For costs not listed (such as cruise gratuities and shore excursions), please ask XO Tours']},
+   hotels:{t:['倫敦（登船前）：四星級酒店或同級','倫敦（下船後）：四星級酒店或同級'],s:['伦敦（登船前）：四星级酒店或同级','伦敦（下船后）：四星级酒店或同级'],e:['London (before the cruise): 4-star hotel or similar','London (after the cruise): 4-star hotel or similar']},
+   notes:{t:['訂金為團費 5%','付訂金後 90 天內無條件全額退款保證'],s:['订金为团费 5%','付订金后 90 天内无条件全额退款保证'],e:['Deposit: 5% of the tour price','Full refund for any reason within 90 days of paying the deposit']},
   },
   maxKn:22,
   ports:[
@@ -564,6 +669,65 @@ const bridge=new THREE.Group();bridge.position.set(TP.x1-TP.bow+.3,.05,0);topD.a
  const radar=mesh(new THREE.BoxGeometry(.04,.03,.3),M.dark);radar.position.set(-.1,.72,0);bridge.add(radar);bridge.userData.radar=radar;}
 const bridgeX=bridge.position.x;
 
+/* ---------- extra detail ---------- */
+// hull: portholes, promenade windows, ship name
+{const pts=[],big=[];
+ for(let x=HP.x0+.25;x<HP.x1-HP.bow*.45;x+=.13){const hw=halfW(HP,x,0);if(hw<HP.w*.8)continue;
+  for(const s of [-1,1]){pts.push([x,-.06,s*(hw+.003)]);pts.push([x,.06,s*(hw+.003)]);if(Math.round((x-HP.x0)/.13)%2)big.push([x,.42,s*(hw+.003)])}}
+ hull.add(inst(new THREE.BoxGeometry(.06,.045,.01),M.window,pts));
+ hull.add(inst(new THREE.BoxGeometry(.2,.12,.01),M.window,big));
+ const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');
+ g.fillStyle='#ffffff';g.font='bold 78px Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(S.shipName,512,66);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ const nm=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});
+ for(const s of [-1,1]){const x=HP.x1-HP.bow-.35,hw=halfW(HP,x,0);const pl=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.21),nm);pl.position.set(x,-.27,s*(hw+.008));if(s<0)pl.rotation.y=Math.PI;hull.add(pl)}
+ for(const s of [-1,1]){const an=mesh(new THREE.BoxGeometry(.08,.1,.02),M.steel);const x=HP.x1-HP.bow*.35;an.position.set(x,-.02,s*(halfW(HP,x,0)+.01));hull.add(an)}
+}
+// cabin decks: balcony dividers
+DP.forEach((P,k)=>{if(P.role!=='cabins')return;const dv=[];
+  for(let x=P.x0+.12;x<P.x1-P.bow*.55;x+=.24){if(halfW(P,x+.12,.05)<.3)continue;if(halfW(P,x+.12,0)<P.w-.001)continue;for(const s of [-1,1])dv.push([x+.02,.15,s*(P.w+.045)])}
+  decks[k].add(inst(new THREE.BoxGeometry(.006,.27,.09),M.white,dv));});
+// dining deck: glass lifts in the atrium
+const lifts=[];
+for(const dz of [-.13,.13]){const l=new THREE.Group();l.position.set(.8,.12,dz);
+  l.add(mesh(new THREE.BoxGeometry(.08,.1,.08),M.glass,false));const lit=mesh(new THREE.BoxGeometry(.05,.07,.05),M.warm,false);l.add(lit);
+  decks[iDining].add(l);lifts.push(l)}
+// theater deck: casino and bar aft of the seats
+const VP={};
+{const P=DP[iTheater],D=decks[iTheater],cx=P.x0+.95;
+ const tb=[];for(const dx of [-.25,.25])for(const z of [-.22,.22])tb.push([cx+dx,.09,z]);
+ D.add(inst(new THREE.CylinderGeometry(.085,.085,.03,20),std('#1f6b45',.7),tb));
+ const sl=[];for(let x=P.x0+.45;x<P.x0+1.55;x+=.11)for(const s of [-1,1])if(halfW(P,x,.1)>.3)sl.push([x,.11,s*(halfW(P,x,.1)-.05)]);
+ D.add(inst(new THREE.BoxGeometry(.06,.12,.05),M.screen,sl));
+ const bx=P.x0+.32;const bar=mesh(new THREE.BoxGeometry(.09,.1,.6),M.teak);bar.position.set(bx,.1,0);D.add(bar);
+ const st=[];for(let z=-.25;z<=.25;z+=.1)st.push([bx+.1,.07,z]);D.add(inst(new THREE.CylinderGeometry(.022,.018,.07,10),M.orange,st));
+ const bl=mesh(new THREE.BoxGeometry(.04,.16,.6),M.warm,false);bl.position.set(bx-.07,.16,0);D.add(bl);
+ VP.casino=[cx,0];VP.casino2=[cx+.55,P.w*.5];VP.bar=[bx,0];
+ VP.theater=[anchors.theater.position.x,0];}
+// top deck: railing, deck lights, spa, kids area
+{const posts=[],lights=[];let n=0;
+ for(let x=TP.x0+.06;x<TP.x1-.08;x+=.1){const hw=halfW(TP,x,.012);if(hw<.05)continue;for(const s of [-1,1]){posts.push([x,.11,s*hw]);if(n%3===0)lights.push([x,.19,s*hw])}n++}
+ for(let z=-TP.w+.06;z<TP.w;z+=.1)posts.push([TP.x0+.012,.11,z]);
+ topD.add(inst(new THREE.CylinderGeometry(.006,.006,.12,6),M.steel,posts));
+ topD.add(ring(TP,.012,.012,.165,M.steel));
+ topD.add(inst(new THREE.SphereGeometry(.014,8,6),M.warm,lights));
+ const kx=(S.funnel.x+.3-.95)/2;VP.kids=[kx,0];VP.kids2=[kx,.25];
+ const kc=[M.orange,M.teal,M.tealLight,std('#f2c14e',.6)];
+ [[0,.12],[.1,-.05],[-.08,-.1],[.02,-.2]].forEach(([dx,dz],i)=>{const b=mesh(new THREE.BoxGeometry(.09,.06+i*.025,.09),kc[i]);b.position.set(kx+dx,.08+i*.012,dz);topD.add(b)});
+ const kr=mesh(new THREE.TorusGeometry(.08,.012,8,24,Math.PI),M.orange);kr.position.set(kx-.05,.08,.2);topD.add(kr);
+ if(KEY==='msc'){const spX=.8,w=Math.min(.82,TP.w*.95);
+  const spa=mesh(new THREE.BoxGeometry(.42,.2,w),new THREE.MeshPhysicalMaterial({color:'#e9f6f7',roughness:.25,transparent:true,opacity:.75}),false);spa.position.set(spX,.15,0);topD.add(spa);
+  const sp2=mesh(new THREE.BoxGeometry(.34,.12,w*.8),M.warm,false);sp2.position.set(spX,.12,0);topD.add(sp2);
+  VP.spa=[spX,0];VP.yacht=[bridge.position.x,0]}
+ VP.pool=[-.3,0];VP.slide=[TP.x0+.45,-.45];VP.seawalk=[.35,TP.w+.27];VP.screen=[.48,0];}
+VP.atrium=[.8,0];VP.aft=[DP[iCabTop].x0+.12,0];
+// venue anchors
+const LAYER={dining:iDining,theater:iTheater,cabins:iCabTop,top:iTop},BEAT_OF={dining:'dining',theater:'theater',cabins:'cabins',top:'pool'};
+const vAnchor={};
+for(const v of S.venues){const P=DP[LAYER[v.layer]];let x,z;
+  if(v.pos){[x,z]=VP[v.pos]||[0,0]}else{x=lerp(P.x0+.25,P.x1-P.bow*.7,v.u);z=v.zf*Math.max(0,halfW(P,x,.14))}
+  const a=new THREE.Object3D();a.position.set(x,v.pos==='yacht'?.45:.16,z);decks[LAYER[v.layer]].add(a);vAnchor[v.id]=a}
+
 /* ---------- sea ---------- */
 const SEG=110;const seaGeo=new THREE.PlaneGeometry(90,90,SEG,SEG);seaGeo.rotateX(-Math.PI/2);
 const sea=new THREE.Mesh(seaGeo,new THREE.MeshPhysicalMaterial({color:'#3f8f97',roughness:.12,clearcoat:1,transparent:true,opacity:.86}));
@@ -598,6 +762,7 @@ function pose(t){
   seaPos.needsUpdate=true;seaGeo.computeVertexNormals();
   wake.position.set(sx-7.6,.06,0);wake.material.opacity=.32*Math.max(shipSpeed,.25);
   sun.position.set(sx+6,12,7);sun.target.position.set(sx,0,0);
+  lifts.forEach((l,i)=>{l.position.y=.13+.09*Math.sin(t*1.3+i*Math.PI)});
   return shipSpeed;
 }
 
@@ -614,7 +779,7 @@ const CAMS={
  sail:    {tg:[1.5,1.3,0],az:.75,daz:.3,el:.2,d:19,push:.05},
 };
 function camFor(i,p){const c=CAMS[BEATS[i].id];return {tg:c.tg,az:c.az+c.daz*p,el:c.el,d:c.d*(1-c.push*p)}}
-const user={az:0,el:0,zoom:1};
+const user={az:0,el:0,zoom:1};const camV=new THREE.Vector3();
 function placeCamera(t){
   let i=BEATS.findIndex(b=>t>=b.s&&t<b.e);if(i<0)i=BEATS.length-1;
   const b=BEATS[i],p=(t-b.s)/(b.e-b.s);
@@ -622,6 +787,7 @@ function placeCamera(t){
   const w=i===0?1:ss(0,1.6,t-b.s);
   const tg=new THREE.Vector3(...prev.tg).lerp(new THREE.Vector3(...cur.tg),w);tg.x+=ship.position.x;
   const az=lerpAng(prev.az,cur.az,w)+user.az,el=clamp(lerp(prev.el,cur.el,w)+user.el,.03,1.4),d=lerp(prev.d,cur.d,w)*user.zoom*(innerWidth<760?1.25:1);
+  if(venue&&BEAT_OF[venue.layer]===BEATS[i].id){vAnchor[venue.id].getWorldPosition(camV);tg.lerp(camV,.85)}
   camera.position.set(tg.x+d*Math.cos(el)*Math.sin(az),tg.y+d*Math.sin(el),tg.z+d*Math.cos(el)*Math.cos(az));
   camera.lookAt(tg);return i;
 }
@@ -638,7 +804,7 @@ $('hFacts').textContent=L(UI.facts);$('hRoute').textContent=L(UI.route);$('hDeck
 $('specs').innerHTML=S.specs.map(([v,l])=>`<div><b>${v}</b><span>${L(l)}</span></div>`).join('');
 $('ctaH').textContent=L(S.ctaH);$('ctaP').innerHTML=L(S.ctaP);$('ctaPrice').innerHTML=L(S.price);$('ctaA').href=S.url;$('ctaA').textContent=L(UI.book);
 $('note').textContent=L(UI.note);$('mclose').textContent=L(UI.close);$('mhint').textContent=L(UI.dragHint);
-const pills=BEATS.slice(1).map(b=>{const el=document.createElement('button');el.className='pill';el.textContent=L(b.name);el.onclick=()=>{time=b.s+.01;manualJump=true};$('pills').appendChild(el);return el});
+const pills=BEATS.slice(1).map(b=>{const el=document.createElement('button');el.className='pill';el.textContent=L(b.name);el.onclick=()=>{time=b.s+.01;manualJump=true;venue=null};$('pills').appendChild(el);return el});
 const secs=BEATS.map(b=>{const d=document.createElement('div');d.innerHTML=`${L(b.name)}${LK!=='e'?` <span style="font-weight:400;font-size:10px">${b.en}</span>`:''}<small>${b.sub.join('<br>')}</small>`;$('sections').appendChild(d);return d});
 const deckBars=[...Array(NL+1)].map(()=>{const i=document.createElement('i');$('decks').appendChild(i);return i});
 
@@ -677,8 +843,8 @@ function renderPhoto(key){
    :`<div class="ph"><b>📷 ${name} ${L(UI.needPhoto)}</b>${L(UI.needPhoto2)}</div><div class="cap"><b>${L(S.call[key])[0]}</b>${detailList(key)}</div>`;
   photoEl.classList.add('show');
 }
-photoEl.onclick=e=>{if(e.target.closest('a'))return;photoKey&&openRoom(photoKey)};
-$('callout').onclick=()=>{const b=BEATS[lastBeat];if(b&&ROOM_NAME[b.id])openRoom(b.id)};
+photoEl.onclick=e=>{if(e.target.closest('a'))return;if(!photoKey)return;if(photoKey.startsWith('v:')){const v=S.venues.find(x=>'v:'+x.id===photoKey);if(v)openList(vgal(v),null)}else openRoom(photoKey)};
+$('callout').onclick=()=>{const b=BEATS[lastBeat];if(venue&&BEAT_OF[venue.layer]===b.id){openList(vgal(venue),null);return}if(b&&ROOM_NAME[b.id])openRoom(b.id)};
 
 const modal=$('modal'),mview=$('mview');let panoX=0,panoDrag=null,panoOn=false,wasPlaying=false,curKey=null,curIdx=0;
 function setView(ph,mode){
@@ -686,24 +852,26 @@ function setView(ph,mode){
   mview.style.backgroundImage=`url('${panoOn?ph.pano:ph.src}')`;$('mhint').style.display=panoOn?'block':'none';
   [...$('mtabs').children].forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
 }
+let curList=[];
 function showIdx(i){
-  const g=gal(curKey);curIdx=(i+g.length)%g.length;const ph=g[curIdx];
+  const g=curList;curIdx=(i+g.length)%g.length;const ph=g[curIdx];
   $('mtabs').innerHTML=ph.pano?`<button data-m="photo">${L(UI.photoTab)}</button><button data-m="pano">${L(UI.panoTab)}</button>`:'';
   [...$('mtabs').children].forEach(b=>b.onclick=()=>setView(ph,b.dataset.m));
-  const sub=ph.credit?L(ph.text):(det(curKey).join(' · ')||L(ph.text));
+  const sub=ph.credit||!curKey?L(ph.text):(det(curKey).join(' · ')||L(ph.text));
   $('mcap').innerHTML=`${L(ph.title)}${g.length>1?` <small style="opacity:.6">${curIdx+1} / ${g.length}</small>`:''}<span>${sub}</span>${ph.credit?`<span class="cr">${credHTML(ph.credit)}</span>`:''}`;
   [...$('mthumbs').children].forEach((t,k)=>t.classList.toggle('on',k===curIdx));
   setView(ph,ph.pano?'pano':'photo');
 }
-function openRoom(key){
-  const g=gal(key);if(!g.length)return;
+function openList(g,key){
+  if(!g.length)return;
   wasPlaying=playing;if(playing)$('play').click();
-  curKey=key;
+  curKey=key;curList=g;
   $('mthumbs').innerHTML=g.length>1?g.map(p=>`<i style="background-image:url('${p.src}')"></i>`).join(''):'';
   [...$('mthumbs').children].forEach((t,k)=>t.onclick=()=>showIdx(k));
   $('mprev').style.display=$('mnext').style.display=g.length>1?'block':'none';
   showIdx(0);modal.classList.add('open');
 }
+const openRoom=key=>openList(gal(key),key);
 function closeRoom(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');panoOn=false;if(wasPlaying&&!playing)$('play').click()}
 $('mclose').onclick=closeRoom;modal.addEventListener('click',e=>{if(e.target===modal)closeRoom()});
 $('mprev').onclick=e=>{e.stopPropagation();showIdx(curIdx-1)};$('mnext').onclick=e=>{e.stopPropagation();showIdx(curIdx+1)};
@@ -713,6 +881,49 @@ mview.addEventListener('pointerdown',e=>{if(!panoOn)return;panoDrag=e.clientX;mv
 mview.addEventListener('pointermove',e=>{if(panoDrag==null)return;panoX+=e.clientX-panoDrag;panoDrag=e.clientX});
 mview.addEventListener('pointerup',()=>panoDrag=null);
 (function panoLoop(){if(panoOn){if(panoDrag==null)panoX-=.25;mview.style.backgroundPosition=`${panoX}px 50%`}requestAnimationFrame(panoLoop)})();
+
+/* ---------- venues & cabins drawer ---------- */
+const vgal=v=>{if(!v.photos)return [];const [k,i]=v.photos.split(':');const g=gal(k);return i==null?g:(g[+i]?[g[+i]]:[])};
+const badge=c=>c?`<span class="badge ${c}">${L(UI.cost[c])}</span>`:'';
+let venue=null;
+function renderVenue(v){
+  if(photoKey==='v:'+v.id)return;photoKey='v:'+v.id;
+  const g=vgal(v),ph=g[0],cat=UI.cats.find(c=>c[0]===v.cat);
+  photoEl.innerHTML=(ph?`<div class="img" style="background-image:url('${ph.src}')"><span class="tag">📷 ${L(cat[1])}</span>${g.length>1?`<span class="count">${L(UI.photos)(g.length)}</span>`:''}</div>`:`<div class="vhead">${L(cat[1]).toUpperCase()}</div>`)
+   +`<div class="cap"><b>${L(v.name)}</b>${badge(v.cost)}${v.deck?` <span class="badge" style="background:#e8f1f2;color:#2F747D">${L(UI.deckN)(v.deck)}</span>`:''}<div style="margin-top:3px;color:#4d6a6d">${L(v.desc)}</div>${ph&&ph.credit?`<em>${credHTML(ph.credit)}</em>`:''}</div>`;
+  photoEl.classList.add('show');
+}
+function selectVenue(v){
+  venue=v;time=B[BEAT_OF[v.layer]].s+2.4;if(playing)$('play').click();manualJump=true;closeDrawer();
+}
+const drawer=$('drawer');
+function openDrawer(html){$('dbody').innerHTML=html;drawer.classList.add('open');drawer.scrollTop=0}
+function closeDrawer(){drawer.classList.remove('open')}
+$('dclose').textContent=L(UI.close);$('dclose').onclick=closeDrawer;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('bExplore').querySelector('em').textContent=L(UI.explore);$('bCabins').querySelector('em').textContent=L(UI.cabinsPrices);
+$('bExplore').onclick=()=>{
+  let h=`<h2>${L(UI.explore)}</h2><div class="hint">${L(S.title)} · ${L(UI.exploreHint)}</div>`;
+  for(const [c,lab] of UI.cats){const vs=S.venues.filter(v=>v.cat===c);if(!vs.length)continue;
+    h+=`<h3>${L(lab)}</h3>`+vs.map(v=>`<button class="ven" data-v="${v.id}"><b>${L(v.name)}</b>${badge(v.cost)}${vgal(v).length?' 📷':''}<span class="d">${L(v.desc)}</span></button>`).join('')}
+  h+=`<div class="src">${L(UI.venueSrc)}</div>`;
+  openDrawer(h);
+  drawer.querySelectorAll('.ven').forEach(b=>b.onclick=()=>selectVenue(S.venues.find(v=>v.id===b.dataset.v)));
+};
+$('bCabins').onclick=()=>{
+  const bk=S.book,li=a=>`<ul>${L(a).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  openDrawer(`<h2>${L(UI.cabinsPrices)}</h2><div class="hint">${L(S.title)} · ${L(S.subtitle)}</div>
+   <h3>${L(UI.hCabin)}</h3><div class="cabin"><b>${L(bk.cabin.name)}</b>${li(bk.cabin.lines)}</div>
+   <h3>${L(UI.hPrices)}</h3><table>${bk.prices.map(([l,p])=>`<tr><td>${L(l).replace('\n','<br><small style="color:#6b8588">')+(L(l).includes('\n')?'</small>':'')}</td><td class="pr">${p}</td></tr>`).join('')}</table>
+   <h3>${L(UI.hInc)}</h3>${li(bk.inc)}
+   <h3>${L(UI.hExc)}</h3>${li(bk.exc)}
+   <h3>${L(UI.hHotel)}</h3>${li(bk.hotels)}
+   <h3>${L(UI.hTypes)}</h3>${li(bk.types)}
+   <h3>${L(UI.hNotes)}</h3>${li(bk.notes)}
+   <a class="cta2" href="${S.url}" target="_blank" rel="noopener">${L(UI.book)}</a>
+   <div class="src">${L(UI.priceSrc)}</div>`);
+};
+const pinEls=S.venues.map(v=>{const b=document.createElement('button');b.className='pin';b.innerHTML=`<span>${L(v.name)}</span>`;b.onclick=()=>selectVenue(v);$('pins').appendChild(b);return b});
 
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function pickRoom(e){
@@ -735,15 +946,21 @@ function updateUI(t,i,speedK){
   const u=t/DUR;const [rx,ry]=routeAt(u);shipDot.setAttribute('cx',rx);shipDot.setAttribute('cy',ry);
   $('routeDay').textContent=L(UI.day)(Math.max(3,Math.round(lerp(3,10,u))));
   $('prog').style.width=(t/DUR*100)+'%';$('tc').textContent=`00:${String(Math.floor(t)).padStart(2,'0')}.${Math.floor(t*10)%10}`;
-  renderPhoto(ROOM_NAME[b.id]&&ss(b.s+1.0,b.s+1.5,t)*(1-ss(b.e-.5,b.e-.2,t))>.5?b.id:null);
-  const c=S.call[b.id]?L(S.call[b.id]):null,co=$('callout'),anc=anchors[b.id]||(b.id==='engine'?engines[1]:null);
-  const vis=c&&anc?ss(b.s+1.1,b.s+1.7,t)*(1-ss(b.e-.6,b.e-.2,t)):0;
+  const vsel=venue&&BEAT_OF[venue.layer]===b.id?venue:null;
+  const open=ss(b.s+1.1,b.s+1.7,t)*(1-ss(b.e-.6,b.e-.2,t));
+  if(vsel)renderVenue(vsel);else renderPhoto(ROOM_NAME[b.id]&&ss(b.s+1.0,b.s+1.5,t)*(1-ss(b.e-.5,b.e-.2,t))>.5?b.id:null);
+  const c=vsel?[L(vsel.name),L(vsel.desc)]:S.call[b.id]?L(S.call[b.id]):null,co=$('callout'),anc=vsel?vAnchor[vsel.id]:anchors[b.id]||(b.id==='engine'?engines[1]:null);
+  const vis=c&&anc?(vsel?1:open):0;
+  S.venues.forEach((v,k)=>{const el=pinEls[k],show=BEAT_OF[v.layer]===b.id&&open>.5&&!playing;
+    if(!show){el.style.display='none';return}
+    vAnchor[v.id].getWorldPosition(tmpV);tmpV.project(camera);
+    el.style.display=tmpV.z<1?'block':'none';el.style.left=((tmpV.x*.5+.5)*innerWidth)+'px';el.style.top=((-tmpV.y*.5+.5)*innerHeight)+'px';el.classList.toggle('on',v===vsel)});
   co.style.opacity=vis;co.style.pointerEvents=vis>.5?'auto':'none';$('leader').style.opacity=vis;
   if(c&&anc){anc.getWorldPosition(tmpV);tmpV.project(camera);
     const x=(tmpV.x*.5+.5)*innerWidth,y=(-tmpV.y*.5+.5)*innerHeight;
-    const left=x<innerWidth/2,lx=left?x-250:x+80,ly=y-130;
+    const left=x<innerWidth/2,lx=clamp(left?x-250:x+80,10,innerWidth-240),ly=clamp(y-130,150,innerHeight-160);
     co.style.left=lx+'px';co.style.top=ly+'px';
-    co.innerHTML=`<b>${c[0]}</b><span>${c[1]}</span>${S.photos[b.id]?`<span style="display:block;color:#EF7B45;font-weight:700">${L(UI.tapPhoto)}</span>`:''}`;
+    co.innerHTML=`<b>${c[0]}</b><span>${c[1]}</span>${(vsel?vgal(vsel).length:S.photos[b.id])?`<span style="display:block;color:#EF7B45;font-weight:700">${L(UI.tapPhoto)}</span>`:''}`;
     const ld=$('ld');ld.setAttribute('x1',x);ld.setAttribute('y1',y);ld.setAttribute('x2',left?lx+170:lx);ld.setAttribute('y2',ly+18);
     $('ldot').setAttribute('cx',x);$('ldot').setAttribute('cy',y);}
   const target=pills[i%pills.length];
@@ -761,9 +978,9 @@ if(qs.has('t')){time=parseFloat(qs.get('t'));playing=false}
 window.__setTime=t=>{time=t;playing=false};
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<760?50:32;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶'};
+$('play').onclick=()=>{playing=!playing;if(playing)venue=null;$('play').textContent=playing?'❚❚':'▶'};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('play').click()}});
-$('track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();time=clamp((e.clientX-r.left)/r.width,0,.999)*DUR;manualJump=true};
+$('track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();time=clamp((e.clientX-r.left)/r.width,0,.999)*DUR;manualJump=true;venue=null};
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;drag.moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);user.az-=(e.clientX-drag.x)*.006;user.el+=(e.clientY-drag.y)*.004;drag.x=e.clientX;drag.y=e.clientY});

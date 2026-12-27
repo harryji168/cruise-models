@@ -7,6 +7,10 @@ Interactive 3D cruise-ship cutaways for XO Tours' 2027 cruises, built with three
 
 Each ship opens deck by deck (pool deck, balcony cabins, theater, dining, engine room), then comes apart and sets sail. Open decks show room photos and details; the Princess balcony cabin has a 360° view.
 
+Two buttons at the bottom open side panels:
+- **🧭 Explore the ship**: 14–16 real venues per ship (restaurants, bars, theater, casino, spa, kids' clubs, pools), each marked Included / Free / Extra charge. Picking one opens the model to that deck, moves the camera there and shows its card and photos. Pins on the opened deck can also be clicked.
+- **🛏 Cabins & prices**: your cabin on the tour, prices, what's included and not, hotels, and the ship's cabin types. Venue and cabin data live in each ship's `venues` and `book` fields in the script.
+
 ## Open it
 
 Open `xotours-2027-cruises.html` in a browser. It loads three.js and fonts from public CDNs, so it needs internet access.
