@@ -22,10 +22,27 @@ Example: `xotours-2027-cruises.html?ship=princess&lang=en`
 
 ## Adding photos
 
-Rooms without a photo show a "photo needed" slot. Add a licensed image URL in the ship's `photos` section near the top of the script, e.g.
+Rooms without a photo show a "photo needed" slot. Each room can hold one photo or a list of photos (shown as a gallery). Add licensed image URLs in the ship's `photos` section near the top of the script, e.g.
 
 ```js
 cabins:{src:'https://…/cabin.jpg', pano:'https://…/cabin-360.jpg', title:{t:'…',s:'…',e:'…'}, text:{t:'…',s:'…',e:'…'}},
 ```
 
 `pano` (optional) is a 2:1 360° panorama.
+
+## Photo credits
+
+Photos in `photos/` come from Wikimedia Commons and were resized for the web. They show sister ships with the same design: MSC World Europa (twin of MSC World Asia), and Royal Princess and Regal Princess (Royal-class, like Majestic Princess). The page labels them that way.
+
+| File | Shows | Author | Licence | Source |
+|---|---|---|---|---|
+| msc-world-europa-main-pool.jpg | Main pool deck | Alberto-g-rovi | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_03.jpg) |
+| msc-world-europa-roof-pool.jpg | Pool under retractable roof | Alberto-g-rovi | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_04.jpg) |
+| msc-world-europa-aft-pool-deck.jpg | Aft pool and sun deck | Alberto-g-rovi | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_01.jpg) |
+| msc-world-europa-aqua-park.jpg | Kids' aqua park | Alberto-g-rovi | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_05.jpg) |
+| msc-world-europa-galleria.jpg | World Galleria | Alberto-g-rovi | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Cubierta_Principal-2026_06.jpg) |
+| princess-pool-deck-royal-princess.jpg | Pool deck, Royal Princess | Benson Kua | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Royal_Princess_Lido_Deck.jpg) |
+| princess-pool-deck-regal-princess.jpg | Pool deck, Regal Princess | Dave R Chasteen | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Pool_Deck_on_the_Regal_Princess.jpg) |
+| princess-theater-regal-princess.jpg | Princess Theater, Regal Princess | Kevin Verbeem | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Regal_Princess_Theater_2018.jpg) |
+
+Other photos (Princess aerial view, balcony cabin and 360° view, dinner) are XO Tours' own images on videos.xotours.ca.

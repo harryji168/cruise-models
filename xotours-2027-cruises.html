@@ -99,6 +99,15 @@ svg#leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .modal .tabs button,.modal .close{font:inherit;font-size:12px;border:1px solid #2F747D;background:transparent;color:#fff;border-radius:99px;padding:5px 14px;cursor:pointer}
 .modal .tabs button.on{background:var(--orange);border-color:var(--orange)}
 .modal .close{position:absolute;right:18px;top:16px;font-size:14px}
+.photo .count{position:absolute;right:8px;top:8px;background:#042A2Bcc;color:#fff;font-size:10px;border-radius:99px;padding:2px 8px}
+.photo .cap .sis{display:block;font-size:10px;color:var(--teal);margin-top:1px}
+.photo .cap em a,.modal .mcap a{color:inherit}
+.modal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.modal .nav.prev{left:12px}.modal .nav.next{right:12px}
+.modal .thumbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.modal .thumbs i{display:block;width:64px;height:44px;border-radius:6px;background:#0b2224 center/cover no-repeat;opacity:.5;cursor:pointer;border:2px solid transparent}
+.modal .thumbs i.on{opacity:1;border-color:var(--orange)}
+.modal .mcap .cr{font-size:11px;color:#7fa4a8}
 .modal .hint360{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#000a;color:#fff;font-size:11px;border-radius:99px;padding:4px 12px;pointer-events:none;white-space:nowrap}
 @media (max-height:820px){.deckcard{display:none}.cards{top:19%}}
 @media (max-width:760px){
@@ -138,7 +147,7 @@ svg#leader{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   </div>
   <svg id="leader"><line id="ld" stroke="#6b8588" stroke-width="1"/><circle id="ldot" r="3.5" fill="#EF7B45"/></svg>
   <div class="callout" id="callout"></div>
-  <div class="modal" id="modal"><button class="close" id="mclose"></button><div class="tabs" id="mtabs"></div><div class="view" id="mview"><div class="hint360" id="mhint"></div></div><div class="mcap" id="mcap"></div></div>
+  <div class="modal" id="modal"><button class="close" id="mclose"></button><div class="tabs" id="mtabs"></div><div class="view" id="mview"><button class="nav prev" id="mprev" aria-label="previous">‹</button><button class="nav next" id="mnext" aria-label="next">›</button><div class="hint360" id="mhint"></div></div><div class="thumbs" id="mthumbs"></div><div class="mcap" id="mcap"></div></div>
   <div id="cursor"><div class="ring"></div><svg width="18" height="18" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6.5 16z" fill="#042A2B" stroke="#fff" stroke-width="1.2"/></svg></div>
   <div class="note" id="note"></div>
   <div class="bottom">
@@ -186,6 +195,7 @@ const UI={
  needPhoto:{t:'照片待補',s:'照片待补',e:'photo needed'},
  needPhoto2:{t:'請放入郵輪公司授權照片',s:'请放入邮轮公司授权照片',e:'Add a licensed photo from the cruise line'},
  kn:{t:'節',s:'节',e:'kn'},
+ photos:{t:n=>`${n} 張照片`,s:n=>`${n} 张照片`,e:n=>`${n} photos`},
 };
 const ROOM_NAME={
  pool:{t:'泳池甲板',s:'泳池甲板',e:'Pool deck'},
@@ -198,6 +208,11 @@ const ROOM_NAME={
    The two 2027 cruises on xotours.net (tour pages 7617, 7622)
    Ship facts: Princess fact sheet; MSC published figures.
    ========================================================= */
+// Free-licensed photos from Wikimedia Commons: author, licence, licence URL, Commons file page
+const BY4=['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],BYSA2=['CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'];
+const CR=(a,lic,f)=>({a,l:lic[0],u:lic[1],f});
+const TWIN_MSC={t:'姊妹船 MSC World Europa 實拍 · 與亞細亞號同級設計',s:'姊妹船 MSC World Europa 实拍 · 与亚细亚号同级设计',e:'Real photo from twin ship MSC World Europa (same design)'};
+const SIS=n=>({t:`姊妹船 ${n} 實拍 · 與盛世公主號同級設計`,s:`姊妹船 ${n} 实拍 · 与盛世公主号同级设计`,e:`Real photo from sister ship ${n} (same design)`});
 const SHIPS={
  msc:{
   tab:{t:'3/13 MSC 地中海亞細亞號',s:'3/13 MSC 地中海亚细亚号',e:'13 Mar · MSC World Asia'},
@@ -244,10 +259,17 @@ const SHIPS={
            e:['20 places to eat, including 5 main restaurants','Kaito teppanyaki & sushi bar · Butcher\'s Cut steakhouse','Eataly at sea · Venchi chocolate & gelato','Meals on board are included in this tour']},
   },
   photos:{
-   pool:null,
+   pool:[
+    {src:'photos/msc-world-europa-main-pool.jpg',title:{t:'主泳池甲板 Main pool',s:'主泳池甲板 Main pool',e:'Main pool deck'},text:TWIN_MSC,credit:CR('Alberto-g-rovi',BY4,'File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_03.jpg')},
+    {src:'photos/msc-world-europa-roof-pool.jpg',title:{t:'伸縮屋頂泳池 Coral Cove',s:'伸缩屋顶泳池 Coral Cove',e:'Coral Cove pool under its retractable roof'},text:TWIN_MSC,credit:CR('Alberto-g-rovi',BY4,'File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_04.jpg')},
+    {src:'photos/msc-world-europa-aft-pool-deck.jpg',title:{t:'船尾泳池與日光甲板',s:'船尾泳池与日光甲板',e:'Aft pool and sun deck'},text:TWIN_MSC,credit:CR('Alberto-g-rovi',BY4,'File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_01.jpg')},
+    {src:'photos/msc-world-europa-aqua-park.jpg',title:{t:'兒童水上樂園 Aqua park',s:'儿童水上乐园 Aqua park',e:'Kids\' aqua park'},text:TWIN_MSC,credit:CR('Alberto-g-rovi',BY4,'File:Piscinas_y_cubierta_exterior-MSC_World_Europa-2026_05.jpg')},
+   ],
    cabins:null,
    theater:null,
-   dining:{src:'https://www.xotours.net/images/stock/wikimedia/MSC_Seaside_Atrium.jpg',title:{t:'MSC 郵輪中庭 Atrium',s:'MSC 邮轮中庭 Atrium',e:'MSC atrium'},text:{t:'示意照片：MSC Seaside 中庭',s:'示意照片：MSC Seaside 中庭',e:'Sample photo: MSC Seaside atrium'},credit:'Photo: Wikimedia Commons'},
+   dining:[
+    {src:'photos/msc-world-europa-galleria.jpg',title:{t:'World Galleria 室內步行街',s:'World Galleria 室内步行街',e:'World Galleria indoor promenade'},text:{t:'餐廳、酒吧與商店林立 · 姊妹船 World Europa 實拍',s:'餐厅、酒吧与商店林立 · 姊妹船 World Europa 实拍',e:'Restaurants, bars and shops · real photo from twin ship World Europa'},credit:CR('Alberto-g-rovi',BY4,'File:Cubierta_Principal-2026_06.jpg')},
+   ],
   },
   maxKn:22.7,
   ports:[ // day, name, lat, lng, kind (1 at sea, 2 return, 3 waypoint), label side
@@ -300,9 +322,15 @@ const SHIPS={
            e:['3 main dining rooms: Allegro, Concerto, Symphony','Harmony Chinese restaurant · Gong Cha','Crown Grill steakhouse · La Mer French bistro','World Fresh Marketplace buffet · meals included in this tour']},
   },
   photos:{
-   pool:{src:'https://videos.xotours.ca/aiscene/7622/_img/ship_aerial.jpg',title:{t:'海上航行 At sea',s:'海上航行 At sea',e:'At sea'},text:{t:'頂層甲板泳池與日光區',s:'顶层甲板泳池与日光区',e:'Top-deck pools and sun deck'}},
+   pool:[
+    {src:'https://videos.xotours.ca/aiscene/7622/_img/ship_aerial.jpg',title:{t:'海上航行 At sea',s:'海上航行 At sea',e:'At sea'},text:{t:'頂層甲板泳池與日光區',s:'顶层甲板泳池与日光区',e:'Top-deck pools and sun deck'}},
+    {src:'photos/princess-pool-deck-royal-princess.jpg',title:{t:'泳池甲板與露天電影',s:'泳池甲板与露天电影',e:'Pool deck and Movies Under the Stars'},text:SIS('Royal Princess'),credit:CR('Benson Kua',BYSA2,'File:Royal_Princess_Lido_Deck.jpg')},
+    {src:'photos/princess-pool-deck-regal-princess.jpg',title:{t:'主泳池與按摩池',s:'主泳池与按摩池',e:'Main pool and whirlpools'},text:SIS('Regal Princess'),credit:CR('Dave R Chasteen',BYSA2,'File:Pool_Deck_on_the_Regal_Princess.jpg')},
+   ],
    cabins:{src:'https://videos.xotours.ca/aiscene/7622/_img/cabin.jpg',pano:'https://videos.xotours.ca/aiscene/7622/cabin/panorama.jpg',title:{t:'陽台艙 Balcony Stateroom',s:'阳台舱 Balcony Stateroom',e:'Balcony stateroom'},text:{t:'本團艙等 · 私人陽台海景',s:'本团舱等 · 私人阳台海景',e:'Your cabin · private balcony'}},
-   theater:null,
+   theater:[
+    {src:'photos/princess-theater-regal-princess.jpg',title:{t:'公主劇院 Princess Theater',s:'公主剧院 Princess Theater',e:'Princess Theater'},text:SIS('Regal Princess'),credit:CR('Kevin Verbeem',BYSA2,'File:Regal_Princess_Theater_2018.jpg')},
+   ],
    dining:{src:'https://videos.xotours.ca/aiscene/7622/_img/lobster.jpg',title:{t:'船上晚宴 Dining',s:'船上晚宴 Dining',e:'Dinner on board'},text:{t:'船上餐食已包含',s:'船上餐食已包含',e:'Meals on board included'}},
   },
   maxKn:22,
@@ -638,35 +666,49 @@ function routeAt(u){const Lt=routeLen[routeLen.length-1]*u;let i=1;while(i<route
 const ROOM_OF={top:'pool',cabins:'cabins',theater:'theater',dining:'dining'};
 const photoEl=$('photo');let photoKey=null;
 const detailList=k=>`<ul>${det(k).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const gal=k=>{const p=S.photos[k];return !p?[]:Array.isArray(p)?p:[p]};
+const credHTML=c=>!c?'':`📷 ${c.a} · <a href="${c.u}" target="_blank" rel="noopener">${c.l}</a> · <a href="https://commons.wikimedia.org/wiki/${c.f}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
 function renderPhoto(key){
   if(photoKey===key)return;photoKey=key;
   if(!key){photoEl.classList.remove('show');return}
-  const ph=S.photos[key],name=L(ROOM_NAME[key]);
+  const g=gal(key),ph=g[0],name=L(ROOM_NAME[key]);
   photoEl.innerHTML=ph
-   ?`<div class="img" style="background-image:url('${ph.src}')"><span class="tag">📷 ${name}</span>${ph.pano?`<span class="pano">${L(UI.panoBadge)}</span>`:''}</div><div class="cap"><b>${L(ph.title)}</b>${detailList(key)}${ph.credit?`<em>${ph.credit}</em>`:''}</div>`
+   ?`<div class="img" style="background-image:url('${ph.src}')"><span class="tag">📷 ${name}</span>${g.length>1?`<span class="count">${L(UI.photos)(g.length)}</span>`:''}${ph.pano?`<span class="pano">${L(UI.panoBadge)}</span>`:''}</div><div class="cap"><b>${L(ph.title)}</b>${ph.credit?`<span class="sis">${L(ph.text)}</span>`:''}${detailList(key)}${ph.credit?`<em>${credHTML(ph.credit)}</em>`:''}</div>`
    :`<div class="ph"><b>📷 ${name} ${L(UI.needPhoto)}</b>${L(UI.needPhoto2)}</div><div class="cap"><b>${L(S.call[key])[0]}</b>${detailList(key)}</div>`;
   photoEl.classList.add('show');
 }
-photoEl.onclick=()=>photoKey&&openRoom(photoKey);
+photoEl.onclick=e=>{if(e.target.closest('a'))return;photoKey&&openRoom(photoKey)};
 $('callout').onclick=()=>{const b=BEATS[lastBeat];if(b&&ROOM_NAME[b.id])openRoom(b.id)};
 
-const modal=$('modal'),mview=$('mview');let panoX=0,panoDrag=null,panoOn=false,wasPlaying=false;
+const modal=$('modal'),mview=$('mview');let panoX=0,panoDrag=null,panoOn=false,wasPlaying=false,curKey=null,curIdx=0;
 function setView(ph,mode){
   panoOn=mode==='pano';mview.className='view'+(panoOn?' pano':'');
   mview.style.backgroundImage=`url('${panoOn?ph.pano:ph.src}')`;$('mhint').style.display=panoOn?'block':'none';
   [...$('mtabs').children].forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
 }
-function openRoom(key){
-  const ph=S.photos[key];if(!ph)return;
-  wasPlaying=playing;if(playing)$('play').click();
+function showIdx(i){
+  const g=gal(curKey);curIdx=(i+g.length)%g.length;const ph=g[curIdx];
   $('mtabs').innerHTML=ph.pano?`<button data-m="photo">${L(UI.photoTab)}</button><button data-m="pano">${L(UI.panoTab)}</button>`:'';
   [...$('mtabs').children].forEach(b=>b.onclick=()=>setView(ph,b.dataset.m));
-  $('mcap').innerHTML=`${L(ph.title)}<span>${det(key).join(' · ')||L(ph.text)}${ph.credit?' · '+ph.credit:''}</span>`;
-  setView(ph,ph.pano?'pano':'photo');modal.classList.add('open');
+  const sub=ph.credit?L(ph.text):(det(curKey).join(' · ')||L(ph.text));
+  $('mcap').innerHTML=`${L(ph.title)}${g.length>1?` <small style="opacity:.6">${curIdx+1} / ${g.length}</small>`:''}<span>${sub}</span>${ph.credit?`<span class="cr">${credHTML(ph.credit)}</span>`:''}`;
+  [...$('mthumbs').children].forEach((t,k)=>t.classList.toggle('on',k===curIdx));
+  setView(ph,ph.pano?'pano':'photo');
+}
+function openRoom(key){
+  const g=gal(key);if(!g.length)return;
+  wasPlaying=playing;if(playing)$('play').click();
+  curKey=key;
+  $('mthumbs').innerHTML=g.length>1?g.map(p=>`<i style="background-image:url('${p.src}')"></i>`).join(''):'';
+  [...$('mthumbs').children].forEach((t,k)=>t.onclick=()=>showIdx(k));
+  $('mprev').style.display=$('mnext').style.display=g.length>1?'block':'none';
+  showIdx(0);modal.classList.add('open');
 }
 function closeRoom(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');panoOn=false;if(wasPlaying&&!playing)$('play').click()}
 $('mclose').onclick=closeRoom;modal.addEventListener('click',e=>{if(e.target===modal)closeRoom()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeRoom()});
+$('mprev').onclick=e=>{e.stopPropagation();showIdx(curIdx-1)};$('mnext').onclick=e=>{e.stopPropagation();showIdx(curIdx+1)};
+for(const b of [$('mprev'),$('mnext')])b.addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.key==='Escape')closeRoom();if(!modal.classList.contains('open')||panoOn)return;if(e.key==='ArrowLeft')showIdx(curIdx-1);if(e.key==='ArrowRight')showIdx(curIdx+1)});
 mview.addEventListener('pointerdown',e=>{if(!panoOn)return;panoDrag=e.clientX;mview.setPointerCapture(e.pointerId)});
 mview.addEventListener('pointermove',e=>{if(panoDrag==null)return;panoX+=e.clientX-panoDrag;panoDrag=e.clientX});
 mview.addEventListener('pointerup',()=>panoDrag=null);
